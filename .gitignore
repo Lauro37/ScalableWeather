@@ -1,0 +1,27 @@
+# Climate & geospatial data artifacts
+*.nc
+*.nc4
+*.grib
+*.grib2
+*.zarr/
+data/
+outputs/
+tmp/
+
+# Secrets & local config
+.env
+.cdsapirc
+
+# Python environment & build caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Logs & OS/editor clutter
+*.log
+.DS_Store
+
