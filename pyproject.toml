@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# --------------------------------------------------
+# Project metadata
+# --------------------------------------------------
+
+[project]
+name= "climate-pipeline"
+description = "A scalable data pipleine for ERA5 climate data."
+authors = [
+  {name = "Laure Roelant", email = "laure.roelant@gmail.com"},
+]
+version="0.0.0"
+readme = "README.md"
+requires-python = ">= 3.11"
+
+dependencies =[]
