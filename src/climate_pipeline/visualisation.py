@@ -1,5 +1,5 @@
 import hvplot.xarray
-
+import matplotlib.pyplot as plt
 def plot_yearly_avg(ds):
     da = ds["t2m"].copy()
 
@@ -19,3 +19,7 @@ def plot_yearly_avg(ds):
         colorbar=True,
     )
     return(plot)
+def plot_national_temp(ds):
+    plt.plot(ds["year"],ds["t2m"]- 273.15) #-273.15 converts Kelvin to Celsius
+    plt.ylabel("National mean temperature (°C)")
+    plt.xlabel("Year")

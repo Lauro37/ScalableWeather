@@ -37,3 +37,7 @@ def yearly_mean(ds):
         consolidated=False,
     )
     merged.to_zarr("./era5_t2m_tp_yearly.zarr", mode="w")
+def yearly_mean_BE(ds_means):
+    #only works if all days are available for all grids
+    be_yearly=ds_means.mean(dim=["latitude","longitude"])
+    return(be_yearly)
