@@ -44,13 +44,10 @@ def yearly_mean_BE(ds_means):
 
 def yearly_mean_nosave(ds):
     years = np.unique(ds.time.dt.year.values)
-    year_stores=[]
+
     for y in years:
-        print(f"Processing")
-        yr_mean=(ds.sel(time=f"{int(y)}")).mean(dim="time",skipna=True).expand_dims(year=[int(y)]).chunk({
-        "year": 1,
-        "latitude": 4,
-        "longitude": 4
-    })
-    tmp_store = out_dir / f".tmp_benchmark.zarr"
-    yr_mean.to_zarr(tmp_store, mode="w")
+
+        yr_mean=(ds.sel(time=f"{int(y)}")).mean(dim="time",skipna=True).expand_dims(year=[int(y)])
+        yr_mean.compute()
+    return None
+    

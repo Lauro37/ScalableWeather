@@ -1,5 +1,8 @@
 import hvplot.xarray
 import matplotlib.pyplot as plt
+import regionmask
+import numpy as np 
+import holoviews as hv
 def plot_yearly_avg(ds):
     da = ds["t2m"].copy()
 
@@ -18,7 +21,24 @@ def plot_yearly_avg(ds):
         frame_height=400,
         colorbar=True,
     )
-    return(plot)
+    regions = regionmask.defined_regions.natural_earth_v5_0_0.countries_110
+    gdf = regions.to_geodataframe()
+
+    belgium_gdf = gdf[
+        gdf.apply(lambda r: "Belgium" in str(r.values) or r.name == "Belgium", axis=1)
+    ][["geometry"]].set_crs("EPSG:4326", allow_override=True)
+
+    polygon = belgium_gdf.geometry.iloc[0]
+    coords = np.array(polygon.exterior.coords)
+
+    boundary = hv.Path(
+        [(coords[:, 0], coords[:, 1])],
+        kdims=["longitude", "latitude"]
+    ).opts(
+        color="black",
+        line_width=2
+    )
+    return(plot * boundary)
 def plot_national_temp(ds):
     plt.plot(ds["year"],ds["t2m"]- 273.15) #-273.15 converts Kelvin to Celsius
     plt.ylabel("National mean temperature (°C)")
