@@ -19,17 +19,16 @@ There are various methods of accessing the dataset:
 THe ARCO Zarr stores offer both time-chunked and geo-chunked options. Performance of the data-analysis depends on this chunking strategy. Primary objective is to calculate annual mean values for every spatial grid cell covering Belgium.
 
 ### Decision
-Select the time-chunked ARCO Zarr store as the initial data source.
+Select the geo-chunked ARCO Zarr store as the initial data source.
 
 ### Rationale:
-The primary computational operation involves temporal aggregation across multiple observations for each spatial grid cell. Time-oriented chunking therefore appears to be a suitable initial choice for this workload.
+The primary computational operation involves temporal aggregation across multiple observations for each spatial grid cell. As Belgium does not contain many grid cells, the geo-chunked approach seems to be the best to process a large time-frame.
 
 ### Alternatives considered:
-- Geo-chunked store: Potentially better suited for workflows that primarily retrieve or process geographically defined regions. Since mean is calculated per chunk this potentially is also a good choice
+- Time-chunked store.
 
 ### Future evaluation:
-Benchmark both store configurations using the same geographical and temporal subset. Reconsider if geo-chunking provides better performance, evaluated using
+Benchmark both store configurations using the same geographical and temporal subset. Reconsider if yime-chunking provides better performance, evaluated using
 - total processing time
-- memory usage
-- data access time
+
 
